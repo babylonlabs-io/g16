@@ -1,4 +1,4 @@
-use std::{num::NonZero, path::PathBuf, str::FromStr};
+use std::{num::NonZero, path::PathBuf};
 
 use ckt_fmtv5_types::{
     GateType,
@@ -71,9 +71,9 @@ impl CircuitMode for TranslationMode {
 }
 
 impl TranslationMode {
-    pub async fn new(
+    pub fn new(
         creds: Vec<u16>,
-        path: &str,
+        path: impl Into<PathBuf>,
         primary_inputs: u64,
         outputs: Vec<WireId>,
     ) -> Self {
@@ -82,7 +82,7 @@ impl TranslationMode {
 
         let pb = ProgressBar::new(creds.len() as u64);
 
-        let path = PathBuf::from_str(path).unwrap();
+        let path = path.into();
         let thread_handle = std::thread::spawn(move || {
             RuntimeBuilder::<FusionDriver>::new()
                 .enable_all()

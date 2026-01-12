@@ -10,22 +10,24 @@ The tool supports two main operations:
 
 1. **Circuit Generation**: Creates a complete boolean gate-level circuit file (`.ckt`) encoding a Groth16 proof verifier, with optimized wire ordering based on usage credits
 2. **Input Bits Extraction**: Extracts the boolean input bits that encode a specific Groth16 proof (proof points A, B, C) and its public inputs
-</text>
 
-<old_text line=96>
-## Implementation Details
+## Exporting Custom Topologies
+
+`g16gen` also exposes a small library API for exporting a custom `g16ckt` topology to a `.ckt` file.
 
 ## Project Structure
 
 ```
 g16gen/
 ├── src/
+│   ├── lib.rs               # Library entry point (export API)
 │   ├── main.rs              # CLI entry point and command handling
+│   ├── ckt_export.rs        # Export custom topology to `.ckt`
 │   ├── cache.rs             # Credits and output wires caching
 │   ├── dummy_circuit.rs     # Test circuit for proof generation
 │   ├── proof_setup.rs       # Test proof generation utilities
 │   ├── modes/               # Circuit evaluation modes
-│   │   ├── credit.rs        # Credit collection mode
+│   │   ├── fanout_ctr.rs    # Credit collection mode
 │   │   └── translate.rs     # Circuit translation mode
 │   └── passes/              # Circuit generation passes
 │       ├── credits.rs       # Credits computation pass

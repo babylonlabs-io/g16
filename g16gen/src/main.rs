@@ -76,7 +76,7 @@ fn print_help() {
     println!("    g16gen write-input-bits 6     # Extract input bits for a specific proof");
 }
 
-async fn run_generate(k: usize) {
+fn run_generate(k: usize) {
     info!("Generating test proof with 2^{} constraints", k);
     let inputs = generate_test_proof(1 << k);
 
@@ -103,11 +103,11 @@ async fn run_generate(k: usize) {
 
     // Run translation pass
     info!("Running translation pass...");
-    run_translation_pass(&inputs, primary_input_count, credits, output_wires).await;
+    run_translation_pass(&inputs, primary_input_count, credits, output_wires);
     info!("Circuit generation complete!");
 }
 
-async fn run_write_input_bits(k: usize) {
+fn run_write_input_bits(k: usize) {
     info!("Generating test proof with 2^{} constraints", k);
     let inputs = generate_test_proof(1 << k);
 
@@ -123,8 +123,7 @@ async fn run_write_input_bits(k: usize) {
     info!("Input bits written successfully!");
 }
 
-#[monoio::main]
-async fn main() {
+fn main() {
     tracing_subscriber::fmt::init();
 
     let command = parse_args();
@@ -132,14 +131,14 @@ async fn main() {
     match command {
         Command::Generate { constraint_size } => {
             info!("Running generate command with k={}", constraint_size);
-            run_generate(constraint_size).await;
+            run_generate(constraint_size);
         }
         Command::WriteInputBits { constraint_size } => {
             info!(
                 "Running write-input-bits command with k={}",
                 constraint_size
             );
-            run_write_input_bits(constraint_size).await;
+            run_write_input_bits(constraint_size);
         }
         Command::Help => {
             print_help();

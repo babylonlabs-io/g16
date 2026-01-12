@@ -13,7 +13,7 @@ use crate::modes::translate::TranslationMode;
 const OUTPUT_FILE: &str = "g16.ckt";
 
 /// Run the translation pass to generate the circuit file
-pub async fn run_translation_pass(
+pub fn run_translation_pass(
     inputs: &Groth16VerifyCompressedInput,
     primary_input_count: usize,
     credits: Vec<u16>,
@@ -39,8 +39,7 @@ pub async fn run_translation_pass(
             OUTPUT_FILE,
             primary_input_count as u64,
             output_wires.clone(),
-        )
-        .await,
+        ),
         inputs,
         &meta_output_wires,
     );
